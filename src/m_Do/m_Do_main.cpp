@@ -29,6 +29,8 @@
 #include "d/d_s_logo.h"
 #include "d/d_s_menu.h"
 #include "d/d_s_play.h"
+#include "d/d_debug_pad.h"
+#include "d/d_menu_window.h"
 #include "dusk/time.h"
 #include "f_ap/f_ap_game.h"
 #include "f_op/f_op_msg.h"
@@ -308,6 +310,10 @@ void main01(void) {
                 dusk::frame_interp::begin_frame(interpolationMode, true, 0.0f);
                 dusk::frame_interp::set_ui_tick_pending(true);
                 for (int i = 0; i < timing.numSimTicks; ++i) {
+                    // When a capture is pending, it has to be painted before the next sim tick.
+                    if (dMw_isCapturePending()) {
+                        break;
+                    }
                     if (timing.interpolating) {
                         dusk::frame_interp::begin_sim_tick();
                     }
