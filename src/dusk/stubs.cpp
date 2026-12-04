@@ -246,24 +246,26 @@ void SoundRevID(int a, int b) {
 
 #pragma mark DC
 
+extern "C" void aurora_starlet_note_write(const void* pointer, unsigned size);
+
 void DCFlushRange(void* addr, u32 nBytes) {
-    // Not needed on PC.
+    aurora_starlet_note_write(addr, nBytes);
 }
 
 void DCFlushRangeNoSync(void* addr, u32 nBytes) {
-    // Not needed on PC.
+    aurora_starlet_note_write(addr, nBytes);
 }
 
 void DCInvalidateRange(void* addr, u32 nBytes) {
-    // Not needed on PC.
+    aurora_starlet_note_write(addr, nBytes);
 }
 
 void DCStoreRange(void* addr, u32 nBytes) {
-    // Not needed on PC.
+    aurora_starlet_note_write(addr, nBytes);
 }
 
 void DCStoreRangeNoSync(void* addr, u32 nBytes) {
-    // Not needed on PC.
+    aurora_starlet_note_write(addr, nBytes);
 }
 
 #pragma mark EXI
